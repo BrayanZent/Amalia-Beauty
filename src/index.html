@@ -3,89 +3,161 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amalia Beauty — Reserva tu hora</title>
+  <title>Amalia Beauty — Reserva tu hora | Uñas en Vista Valle</title>
+  <meta name="description" content="Esmaltado permanente, extensión de Polygel y spa de manos en Camino San Ramón, Vista Valle. Reserva tu hora online, con disponibilidad real.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Amalia Beauty — Reserva tu hora">
+  <meta property="og:description" content="Esmaltado permanente, extensión de Polygel y spa de manos en Camino San Ramón, Vista Valle. Reserva tu hora online, con disponibilidad real.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:locale" content="es_CL">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/theme.css?v=17">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
-<body>
-  <div class="marquee-bg" id="marquee-bg" aria-hidden="true">
-    <div class="marquee-track" id="marquee-track"></div>
-  </div>
-  <header class="site-header">
-    <img src="assets/logo.png" alt="Amalia Beauty">
-  </header>
-  <nav class="site-nav">
-    <a href="#inicio">Inicio</a>
-    <a href="#reservar">Reservar</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#galeria">Galería</a>
-    <a href="#contacto">Ubicación/Contacto</a>
-  </nav>
+<body class="fusion">
 
-  <section id="inicio">
-    <h1>Tus uñas, tu momento</h1>
-    <p class="hero-tagline">Esmaltado permanente · Extensión de Polygel · Cuidado de manos · Atención personalizada</p>
+  <div class="fusion-fondo" aria-hidden="true">
+    <div class="fusion-onda fusion-onda-1" data-velocidad="0.10"></div>
+    <div class="fusion-onda fusion-onda-2" data-velocidad="0.17"></div>
+    <div class="fusion-onda fusion-onda-3" data-velocidad="0.25"></div>
+    <div class="fusion-onda fusion-onda-4" data-velocidad="0.34"></div>
+    <div class="fusion-onda fusion-onda-5" data-velocidad="0.44"></div>
+  </div>
+
+  <div class="fusion-contenido">
+  <header class="fusion-header">
+    <div class="fusion-header-inner">
+      <nav class="fusion-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#reservar">Reservar</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="fusion-hero">
+    <svg class="fusion-parallax-layer" data-velocidad="0.25" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,60 C300,180 500,20 700,120 C900,220 1050,40 1200,140" fill="none" stroke="#e0c9a8" stroke-width="4" opacity="0.5"/>
+    </svg>
+    <svg class="fusion-parallax-layer" data-velocidad="0.5" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,100 C280,20 520,200 760,90 C960,10 1080,150 1200,80" fill="none" stroke="#b8933f" stroke-width="2" opacity="0.6"/>
+    </svg>
+
+    <div class="fusion-hero-inner">
+      <p class="fusion-eyebrow">Nail studio · Diseño personalizado</p>
+      <h1 class="fusion-titulo-logo"><img src="assets/logo.png" alt="Amalia Beauty"></h1>
+      <p class="fusion-tagline">Esmaltado Permanente · Extensión de Polygel · Spa de Manos — en Camino San Ramón, Vista Valle.</p>
+      <a class="fusion-btn" href="#reservar">Reservar hora →</a>
+    </div>
+
+    <svg class="fusion-curve fusion-curve-bottom" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,10 C300,70 500,-10 600,15 C700,40 960,-10 1200,15 L1200,40 L0,40 Z" fill="var(--color-bg)"/>
+    </svg>
   </section>
 
-  <section id="reservar">
-    <h2>Reservar hora</h2>
+  <section id="reservar" class="fusion-reveal">
+    <p class="fusion-eyebrow fusion-center">Reservar</p>
+    <h2 class="fusion-center">Agenda tu hora</h2>
+    <svg class="fusion-swash" width="90" height="14" viewBox="0 0 90 14" aria-hidden="true">
+      <path d="M2,7 C25,-2 40,16 65,7 C75,3 82,10 88,7" fill="none" stroke="#b8933f" stroke-width="1.2"/>
+    </svg>
+
+    <p class="fusion-center fusion-tagline">Elige tu día y hora. Para confirmar el cupo se pide un abono de $3.000 por transferencia.</p>
+    <p class="fusion-hint fusion-center">💡 Toca un día para sentir el efecto — el círculo "florece" al presionarlo.</p>
+
+    <div class="fusion-calendar-card">
+      <div id="booking-flow"></div>
+    </div>
+
     <div class="policy-box">
       <strong>Información importante</strong>
       <ul>
         <li>Para agendar la cita debes abonar $3.000; de lo contrario la hora no queda agendada y estará disponible para otra persona.</li>
-        <li>El abono no es reembolsable en ningún caso.</li>
-        <li>Para cambiar tu hora debes hacerlo mínimo 5 horas antes, o el abono se pierde.</li>
+        <li>El abono confirma tu cupo y se descuenta del valor de tu servicio. No es reembolsable si no avisas con anticipación.</li>
+        <li>¿Necesitas cambiar tu hora? Avísanos con al menos 5 horas de anticipación y reagendamos tu cupo sin problema.</li>
         <li>Esperamos 15 minutos de retraso.</li>
         <li>¿Necesitas una hora fuera de estos horarios? Hay opción de sobre-cupo (tardes/noches o domingo, con costo adicional) — escríbenos por WhatsApp.</li>
       </ul>
     </div>
-    <div id="booking-flow"></div>
   </section>
 
-  <section id="servicios">
-    <h2>Servicios</h2>
-    <div id="services-list">Cargando servicios…</div>
+  <section id="servicios" class="fusion-reveal">
+    <p class="fusion-eyebrow fusion-center">Servicios</p>
+    <h2 class="fusion-center">Lo que hacemos por tus manos</h2>
+    <div id="services-list" class="fusion-flip-grupo">Cargando servicios…</div>
   </section>
 
-  <section id="galeria">
-    <h2>Galería</h2>
-    <div id="instagram-embed">
-  <p>Mira nuestros trabajos más recientes en Instagram:</p>
-  <iframe
-    src="https://www.instagram.com/amaliabeauty.cl/embed"
-    width="100%"
-    height="480"
-    frameborder="0"
-    scrolling="no"
-    loading="lazy"
-    title="Feed de Instagram de Amalia Beauty">
-  </iframe>
-  <p><a href="https://instagram.com/amaliabeauty.cl" target="_blank" rel="noopener">Ver más en @amaliabeauty.cl</a></p>
-</div>
+  <section id="galeria" class="fusion-reveal">
+    <p class="fusion-eyebrow fusion-center">Galería</p>
+    <h2 class="fusion-center">Nuestros trabajos</h2>
+    <div id="instagram-embed" class="fusion-gallery-frame">
+      <iframe
+        src="https://www.instagram.com/amaliabeauty.cl/embed"
+        width="100%"
+        height="480"
+        frameborder="0"
+        scrolling="no"
+        loading="lazy"
+        title="Feed de Instagram de Amalia Beauty">
+      </iframe>
+      <p class="fusion-center"><a href="https://instagram.com/amaliabeauty.cl" target="_blank" rel="noopener">Ver más en @amaliabeauty.cl</a></p>
+    </div>
   </section>
 
-  <section id="contacto">
-    <h2>Ubicación y contacto</h2>
-    <p>Camino San Ramón, sector Vista Valle.</p>
-    <p>Lunes a sábado, según cupos disponibles.</p>
-    <a class="btn-primary btn-whatsapp" href="https://wa.me/56991569439" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-    <p><a href="privacidad.html">Política de privacidad</a></p>
+  <!--
+    Opiniones: oculta a propósito (2026-08-25). Idea a futuro: subir en Galería
+    los diseños reales de las clientas y que ellas se identifiquen/comenten ahí,
+    enlazando Galería con Opiniones. Hasta que eso exista, no se publican
+    reseñas de ejemplo como si fueran reales. Reactivar este bloque (y el link
+    "Opiniones" del menú) cuando haya contenido real.
+
+  <section id="opiniones" class="fusion-reveal">
+    <p class="fusion-eyebrow fusion-center">Opiniones</p>
+    <h2 class="fusion-center">Lo que dicen nuestras clientas</h2>
+    <p class="fusion-aviso">Reseñas de ejemplo — se reemplazan por opiniones reales de clientas antes de publicar.</p>
+    <div class="fusion-reviews fusion-flip-grupo">
+      <blockquote class="fusion-flip">
+        <p>"Muy buena atención, quedé feliz con el resultado. Volveré a agendar sin duda."</p>
+        <cite>— M.</cite>
+      </blockquote>
+      <blockquote class="fusion-flip">
+        <p>"Todo muy limpio y ordenado, y me explicaron bien el cuidado de las uñas después."</p>
+        <cite>— C.</cite>
+      </blockquote>
+      <blockquote class="fusion-flip">
+        <p>"Reservé por el sitio y fue súper fácil. Llegué y ya estaba todo listo."</p>
+        <cite>— P.</cite>
+      </blockquote>
+    </div>
+  </section>
+  -->
+
+  <section id="contacto" class="fusion-reveal">
+    <p class="fusion-eyebrow fusion-center">Contacto</p>
+    <h2 class="fusion-center">Ubícanos y escríbenos</h2>
+    <p class="fusion-center">Camino San Ramón, sector Vista Valle.</p>
+    <p class="fusion-center">Lunes a viernes: 10:00, 15:00 y 18:00 hrs.<br>Sábado: 9:00, 12:00, 15:00 y 18:00 hrs.<br>Domingo cerrado.</p>
+    <p class="fusion-center"><a class="btn-primary btn-whatsapp" href="https://wa.me/56991569439" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+    <p class="fusion-center"><a href="privacidad.html">Política de privacidad</a></p>
   </section>
 
   <div id="chatbot-root"></div>
 
   <div class="cta-sticky">
-    <a href="#reservar" class="btn-primary">Reservar hora</a>
+    <a href="#reservar" class="btn-primary fusion-cta-sticky-btn">Reservar hora</a>
+  </div>
   </div>
 
-  <script type="module" src="js/velocityMarquee.js"></script>
   <script type="module" src="js/services.js"></script>
   <script type="module" src="js/expireBookings.js"></script>
   <script type="module" src="js/booking.js"></script>
   <script type="module" src="js/chatbot.js"></script>
+  <script src="js/motion.js?v=17"></script>
 </body>
 </html>

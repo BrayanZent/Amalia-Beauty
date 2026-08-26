@@ -37,3 +37,6 @@ Datos: Daniela Álvarez Mardones — RUT 21.340.588-8 — Cuenta RUT — BancoEs
 - Nunca mostrar cupos fuera de los horarios fijos definidos arriba: la demanda extra se deriva a WhatsApp.
 - Nunca cambiar precios, horarios o datos bancarios en el código sin confirmación explícita de Amalia.
 - Los datos de transferencia son de una persona natural (Daniela Álvarez Mardones): tratarlos con el mismo cuidado que cualquier dato sensible, aunque se muestren públicamente en el flujo de reserva.
+
+## Notas operativas
+- **Supabase se pausa por inactividad (plan gratuito):** ~1 semana sin actividad y el proyecto queda "Paused" — el sitio deja de cargar calendario y servicios (la API ni siquiera resuelve por DNS). No es un bug de código. Solución: entrar a supabase.com/dashboard/projects → abrir el proyecto → botón "Restore project" → esperar 1-2 min. La URL y la key no cambian, no hace falta tocar el código. Pasó por primera vez el 2026-08-25. Si se repite seguido, evaluar pasar a un plan pagado de Supabase para evitarlo.

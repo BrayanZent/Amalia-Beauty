@@ -59,8 +59,8 @@ Ordenadas por lo que recomendamos hacer primero, pero el orden se puede cambiar.
 ### Sitio web
 - Rediseño visual general (tipografía, íconos, fotos reales) — **ya conversado, pendiente de agendar**.
 - Recordatorio automático el día antes de la cita.
-- Testimonios/reseñas de clientas en la página.
 - Galería de antes/después por tipo de servicio.
+- **Opiniones enlazadas a la Galería:** subir a la Galería los diseños reales que se hacen a las clientas, y que ellas mismas se identifiquen/comenten ahí (algo como "esta es mi mano"). Con eso se arma la sección de Opiniones con contenido real, en vez de reseñas de ejemplo. Por ahora (2026-08-25) la sección de Opiniones quedó oculta en el sitio hasta tener esto.
 
 ### Panel de administración
 - Estadísticas simples: reservas de la semana, servicio más pedido, ingresos estimados del mes.
