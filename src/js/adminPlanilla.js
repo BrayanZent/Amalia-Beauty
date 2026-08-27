@@ -7,7 +7,7 @@ export async function renderPlanilla(container) {
 
   const { data: reservas } = await supabaseClient
     .from('bookings')
-    .select('id,nombre_clienta,telefono,fecha,hora,estado,incluye_kapping,incluye_spa,incluye_retiro,services(nombre)')
+    .select('id,nombre_clienta,telefono,fecha,hora,estado,incluye_kapping,incluye_spa,incluye_retiro,services(nombre,precio_desde)')
     .order('fecha', { ascending: true })
     .order('hora', { ascending: true });
 
@@ -24,6 +24,8 @@ export async function renderPlanilla(container) {
     return `${d}/${m}/${y}`;
   };
 
+  const formatearValor = (precio) => (precio == null ? '—' : `$${precio.toLocaleString('es-CL')}`);
+
   const filaHtml = (b) => `
     <tr data-id="${b.id}">
       <td class="planilla-fecha">${escapeHtml(formatearFecha(b.fecha))}</td>
@@ -31,6 +33,7 @@ export async function renderPlanilla(container) {
       <td>${escapeHtml(b.nombre_clienta)}</td>
       <td>${escapeHtml(b.telefono)}</td>
       <td>${escapeHtml(b.services?.nombre ?? '')}</td>
+      <td class="planilla-valor">${escapeHtml(formatearValor(b.services?.precio_desde))}</td>
       <td>${escapeHtml(adicionalesTexto(b))}</td>
       <td class="estado-${b.estado}">${escapeHtml(b.estado)}</td>
       <td>${b.estado === 'pendiente_abono' ? '<button type="button" class="btn-primary confirm-planilla-btn">Confirmar pago</button>' : ''}</td>
@@ -43,7 +46,7 @@ export async function renderPlanilla(container) {
     : `
       <table class="planilla">
         <thead>
-          <tr><th>Fecha</th><th>Hora</th><th>Clienta</th><th>Teléfono</th><th>Servicio</th><th>Adicionales</th><th>Estado</th><th></th></tr>
+          <tr><th>Fecha</th><th>Hora</th><th>Clienta</th><th>Teléfono</th><th>Servicio</th><th>Valor</th><th>Adicionales</th><th>Estado</th><th></th></tr>
         </thead>
         <tbody>${reservas.map(filaHtml).join('')}</tbody>
       </table>

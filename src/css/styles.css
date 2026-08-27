@@ -356,7 +356,7 @@ h1, h2, .hero-tagline, .btn-primary {
   border-bottom: 1px solid var(--color-bg-alt);
 }
 
-.planilla-fecha {
+.planilla-fecha, .planilla-valor {
   white-space: nowrap;
 }
 
