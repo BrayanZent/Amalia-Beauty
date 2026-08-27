@@ -1,6 +1,9 @@
 import { supabaseClient } from './supabaseClient.js';
 import { escapeHtml } from './domUtils.js';
 import { confirmarPago } from './adminCalendar.js';
+import { ADDONS } from './businessInfo.js';
+
+const PRECIO_ADDON = Object.fromEntries(ADDONS.map((a) => [a.id, a.precio]));
 
 export async function renderPlanilla(container) {
   container.innerHTML = '<h2>Planilla de reservas</h2><div id="planilla-tabla">Cargando…</div>';
@@ -26,6 +29,15 @@ export async function renderPlanilla(container) {
 
   const formatearValor = (precio) => (precio == null ? '—' : `$${precio.toLocaleString('es-CL')}`);
 
+  const valorFinal = (b) => {
+    if (b.services?.precio_desde == null) return null;
+    let total = b.services.precio_desde;
+    if (b.incluye_kapping) total += PRECIO_ADDON.kapping;
+    if (b.incluye_spa) total += PRECIO_ADDON.spa;
+    if (b.incluye_retiro) total += PRECIO_ADDON.retiro;
+    return total;
+  };
+
   const filaHtml = (b) => `
     <tr data-id="${b.id}">
       <td class="planilla-fecha">${escapeHtml(formatearFecha(b.fecha))}</td>
@@ -33,8 +45,8 @@ export async function renderPlanilla(container) {
       <td>${escapeHtml(b.nombre_clienta)}</td>
       <td>${escapeHtml(b.telefono)}</td>
       <td>${escapeHtml(b.services?.nombre ?? '')}</td>
-      <td class="planilla-valor">${escapeHtml(formatearValor(b.services?.precio_desde))}</td>
       <td>${escapeHtml(adicionalesTexto(b))}</td>
+      <td class="planilla-valor">${escapeHtml(formatearValor(valorFinal(b)))}</td>
       <td class="estado-${b.estado}">${escapeHtml(b.estado)}</td>
       <td>${b.estado === 'pendiente_abono' ? '<button type="button" class="btn-primary confirm-planilla-btn">Confirmar pago</button>' : ''}</td>
     </tr>
@@ -46,7 +58,7 @@ export async function renderPlanilla(container) {
     : `
       <table class="planilla">
         <thead>
-          <tr><th>Fecha</th><th>Hora</th><th>Clienta</th><th>Teléfono</th><th>Servicio</th><th>Valor</th><th>Adicionales</th><th>Estado</th><th></th></tr>
+          <tr><th>Fecha</th><th>Hora</th><th>Clienta</th><th>Teléfono</th><th>Servicio</th><th>Adicionales</th><th>Valor final</th><th>Estado</th><th></th></tr>
         </thead>
         <tbody>${reservas.map(filaHtml).join('')}</tbody>
       </table>
