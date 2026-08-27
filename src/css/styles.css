@@ -268,3 +268,129 @@ h1, h2 { color: var(--color-primary-dark); }
 h1, h2, .hero-tagline, .btn-primary {
   font-family: 'Merriweather', serif;
 }
+
+/* Horarios dinámicos */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  margin: 4px 6px 4px 0;
+  font-size: 14px;
+}
+
+.chip-quitar {
+  background: none;
+  border: none;
+  color: var(--color-primary-dark);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+}
+
+.btn-vaciar {
+  background: #b00020;
+  margin-top: 8px;
+}
+
+.dia-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 8px 4px 0;
+  font-size: 14px;
+}
+
+/* Planilla de reservas */
+.planilla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.planilla th, .planilla td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--color-bg-alt);
+}
+
+.planilla .estado-pendiente_abono { color: #a67c00; font-weight: 600; }
+.planilla .estado-confirmada { color: #1a7d3a; font-weight: 600; }
+.planilla .estado-cancelada, .planilla .estado-expirada { color: #999; }
+
+/* Imagen para redes */
+.semana-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#imagen-preview-wrap {
+  max-width: 340px;
+  overflow: hidden;
+  border: 1px solid var(--color-bg-alt);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+}
+
+#imagen-canvas {
+  width: 340px;
+  padding: 20px 16px;
+  background: #fff9f7;
+  box-sizing: border-box;
+}
+
+.imagen-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.imagen-header img {
+  height: 70px;
+}
+
+.imagen-dia {
+  border-bottom: 1px solid var(--color-bg-alt);
+  padding: 8px 0;
+}
+
+.imagen-dia-cerrado {
+  opacity: 0.5;
+}
+
+.imagen-horas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.imagen-hora {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+
+.imagen-hora-libre {
+  background: var(--color-gold);
+  color: #fff;
+}
+
+.imagen-hora-ocupada {
+  background: #e0e0e0;
+  color: #888;
+  text-decoration: line-through;
+}
+
+.imagen-leyenda {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+}

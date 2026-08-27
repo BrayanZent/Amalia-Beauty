@@ -33,12 +33,20 @@ function monthRange(year, month) {
 
 async function fetchMonthData(year, month) {
   const { first, last } = monthRange(year, month);
-  const [{ data: bookings, error: bookingsError }, { data: blocks, error: blocksError }] = await Promise.all([
+  const [{ data: bookings, error: bookingsError }, { data: horarios, error: horariosError }] = await Promise.all([
     supabaseClient.from('public_slots').select('fecha,hora,estado').gte('fecha', first).lte('fecha', last),
-    supabaseClient.from('bloqueos').select('fecha,hora').gte('fecha', first).lte('fecha', last),
+    supabaseClient.from('horarios_disponibles').select('fecha,hora').gte('fecha', first).lte('fecha', last),
   ]);
-  if (bookingsError || blocksError) return { bookings: [], blocks: [] };
-  return { bookings: bookings || [], blocks: blocks || [] };
+  if (bookingsError || horariosError) return { bookings: [], allSlotsPorFecha: {} };
+
+  const allSlotsPorFecha = {};
+  (horarios || []).forEach(({ fecha, hora }) => {
+    if (!allSlotsPorFecha[fecha]) allSlotsPorFecha[fecha] = [];
+    allSlotsPorFecha[fecha].push(hora);
+  });
+  Object.values(allSlotsPorFecha).forEach((horas) => horas.sort());
+
+  return { bookings: bookings || [], allSlotsPorFecha };
 }
 
 async function fetchServices() {
@@ -63,21 +71,21 @@ async function renderMonth() {
 
   const year = state.viewYear;
   const month = state.viewMonth;
-  const { bookings, blocks } = await fetchMonthData(year, month);
+  const { bookings, allSlotsPorFecha } = await fetchMonthData(year, month);
   const weeks = getCalendarGrid(year, month);
   const hoy = toLocalDateString(new Date());
 
   const dayCell = (dateStr) => {
     if (!dateStr) return '<div></div>';
-    const dow = new Date(`${dateStr}T00:00:00`).getDay();
     const isPast = dateStr < hoy;
     const dayNum = Number(dateStr.slice(-2));
 
-    if (dow === 0 || isPast) {
+    const { freeSlots, allSlots } = computeDaySlots(dateStr, allSlotsPorFecha, bookings);
+
+    if (isPast || allSlots.length === 0) {
       return `<div class="cal-day cal-day-closed">${dayNum}</div>`;
     }
 
-    const { freeSlots } = computeDaySlots(dateStr, bookings, blocks);
     const status = freeSlots.length > 0 ? 'free' : 'full';
     const selected = dateStr === state.fecha ? ' cal-day-selected' : '';
     return `<button type="button" class="cal-day cal-day-${status}${selected}" data-fecha="${dateStr}">${dayNum}<span class="cal-dot"></span></button>`;
@@ -129,19 +137,19 @@ async function renderMonth() {
       state.hora = null;
       document.getElementById('booking-form-container').innerHTML = '';
       renderMonth();
-      renderDayDetail(bookings, blocks);
+      renderDayDetail(bookings, allSlotsPorFecha);
     });
   });
 }
 
-function renderDayDetail(bookings, blocks) {
+function renderDayDetail(bookings, allSlotsPorFecha) {
   const root = document.getElementById('day-detail');
   if (!state.fecha) {
     root.innerHTML = '';
     return;
   }
 
-  const { allSlots, freeSlots } = computeDaySlots(state.fecha, bookings, blocks);
+  const { allSlots, freeSlots } = computeDaySlots(state.fecha, allSlotsPorFecha, bookings);
   const freeSet = new Set(freeSlots);
 
   if (allSlots.length === 0) {

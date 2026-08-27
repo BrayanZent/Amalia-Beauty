@@ -1,4 +1,4 @@
-import { getFixedSlotsForDate, computeAvailableSlots } from './availability.js';
+import { computeAvailableSlots } from './availability.js';
 
 export function getCalendarGrid(year, month) {
   const firstOfMonth = new Date(year, month, 1);
@@ -19,9 +19,9 @@ export function getCalendarGrid(year, month) {
   return weeks;
 }
 
-export function computeDaySlots(dateStr, bookings, blocks) {
-  const allSlots = getFixedSlotsForDate(dateStr);
-  const freeSlots = computeAvailableSlots(dateStr, allSlots, bookings, blocks);
+export function computeDaySlots(dateStr, allSlotsPorFecha, bookings) {
+  const allSlots = allSlotsPorFecha[dateStr] || [];
+  const freeSlots = computeAvailableSlots(dateStr, allSlots, bookings);
   const freeSet = new Set(freeSlots);
   const takenSlots = allSlots.filter((h) => !freeSet.has(h));
   return { allSlots, freeSlots, takenSlots };
