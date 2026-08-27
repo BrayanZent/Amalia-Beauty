@@ -1,6 +1,5 @@
 import { supabaseClient } from './supabaseClient.js';
 import { getCalendarGrid, countActiveBookings, computeDaySlots } from './monthCalendar.js';
-import { escapeHtml } from './domUtils.js';
 import { setFechaHorarios } from './adminHorarios.js';
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -19,7 +18,7 @@ function monthRange(year, month) {
 }
 
 export async function renderAdminCalendar(container) {
-  container.innerHTML = '<div id="admin-cal-root"></div><div id="admin-day-detail"></div><div id="admin-horarios-root"></div>';
+  container.innerHTML = '<div id="admin-cal-root"></div><div id="admin-horarios-root"></div>';
   await renderAdminMonth();
 }
 
@@ -58,6 +57,7 @@ async function renderAdminMonth() {
   };
 
   root.innerHTML = `
+    <p class="label">Toca un día para elegir sus horarios más abajo.</p>
     <div class="cal-header">
       <button type="button" id="admin-cal-prev" class="cal-nav-btn" aria-label="Mes anterior">‹</button>
       <span class="cal-month-label">${MESES[month]} ${year}</span>
@@ -91,55 +91,9 @@ async function renderAdminMonth() {
     btn.addEventListener('click', () => {
       adminCalState.selectedDate = btn.dataset.fecha;
       renderAdminMonth();
-      renderAdminDayDetail(adminCalState.selectedDate);
+      setFechaHorarios(adminCalState.selectedDate);
     });
   });
-}
-
-async function renderAdminDayDetail(fecha) {
-  const root = document.getElementById('admin-day-detail');
-  root.innerHTML = '<p>Cargando…</p>';
-
-  const { data: bookings } = await supabaseClient
-    .from('bookings')
-    .select('id,nombre_clienta,telefono,fecha,hora,estado,service_id,incluye_kapping,incluye_spa,incluye_retiro,services(nombre)')
-    .eq('fecha', fecha)
-    .order('hora', { ascending: true });
-
-  const adicionalesTexto = (b) => {
-    const items = [];
-    if (b.incluye_kapping) items.push('Kapping');
-    if (b.incluye_spa) items.push('Spa de manos');
-    if (b.incluye_retiro) items.push('Retiro de trabajo');
-    return items.length ? ` + ${items.join(', ')}` : '';
-  };
-
-  const listaHtml = bookings && bookings.length > 0
-    ? bookings
-        .map(
-          (b) => `
-        <div class="booking-item" data-id="${b.id}">
-          <strong>${b.hora}</strong> — ${escapeHtml(b.nombre_clienta)} (${escapeHtml(b.telefono)})<br>
-          ${b.services?.nombre ?? ''}${adicionalesTexto(b)} — estado: <span class="estado">${b.estado}</span>
-          ${b.estado === 'pendiente_abono' ? '<button type="button" class="btn-primary confirm-btn">Confirmar pago</button>' : ''}
-        </div>
-      `
-        )
-        .join('')
-    : '<p>Sin reservas ese día.</p>';
-
-  root.innerHTML = `<h3>${fecha}</h3>${listaHtml}`;
-
-  root.querySelectorAll('.confirm-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const item = btn.closest('.booking-item');
-      await confirmarPago(item.dataset.id);
-      item.querySelector('.estado').textContent = 'confirmada';
-      btn.remove();
-    });
-  });
-
-  setFechaHorarios(fecha);
 }
 
 export async function confirmarPago(id) {

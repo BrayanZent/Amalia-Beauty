@@ -1,8 +1,21 @@
 import { supabaseClient } from './supabaseClient.js';
 import { escapeHtml } from './domUtils.js';
-import { getCalendarGrid } from './monthCalendar.js';
+
+const DIAS_SEMANA = [
+  { valor: 1, letra: 'L' },
+  { valor: 2, letra: 'M' },
+  { valor: 3, letra: 'M' },
+  { valor: 4, letra: 'J' },
+  { valor: 5, letra: 'V' },
+  { valor: 6, letra: 'S' },
+  { valor: 0, letra: 'D' },
+];
 
 const state = { fecha: null };
+
+function toISODate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
 
 export function renderHorariosPanel(container) {
   container.innerHTML = `
@@ -98,22 +111,27 @@ function renderCopiar() {
   }
 
   const [y, m] = state.fecha.split('-').map(Number);
-  const weeks = getCalendarGrid(y, m - 1);
-  const dias = weeks.flat().filter((d) => d && d !== state.fecha);
+  const primerDia = `${y}-${String(m).padStart(2, '0')}-01`;
+  const ultimoDiaNum = new Date(y, m, 0).getDate();
+  const ultimoDia = `${y}-${String(m).padStart(2, '0')}-${String(ultimoDiaNum).padStart(2, '0')}`;
 
   root.innerHTML = `
     <p class="label">Copiar estas horas a otros días</p>
-    <div id="horarios-copiar-dias">
-      ${dias
-        .map(
-          (d) => `
-        <label class="dia-check">
-          <input type="checkbox" value="${d}">
-          ${Number(d.slice(-2))}
+    <div class="copiar-dias-semana">
+      ${DIAS_SEMANA.map(
+        (d) => `
+        <label class="dia-semana-chip">
+          <input type="checkbox" value="${d.valor}">
+          <span>${d.letra}</span>
         </label>
       `
-        )
-        .join('')}
+      ).join('')}
+    </div>
+    <div class="copiar-rango">
+      <label for="copiar-desde">Desde</label>
+      <input type="date" id="copiar-desde" value="${primerDia}">
+      <label for="copiar-hasta">Hasta</label>
+      <input type="date" id="copiar-hasta" value="${ultimoDia}">
     </div>
     <button type="button" id="horarios-copiar-btn" class="btn-primary">Copiar horas a los días marcados</button>
   `;
@@ -122,16 +140,31 @@ function renderCopiar() {
 }
 
 async function copiarHoras() {
-  const marcados = Array.from(document.querySelectorAll('#horarios-copiar-dias input:checked')).map((i) => i.value);
-  if (marcados.length === 0 || !state.fecha) return;
+  const diasSemana = Array.from(document.querySelectorAll('.copiar-dias-semana input:checked')).map((i) => Number(i.value));
+  const desde = document.getElementById('copiar-desde').value;
+  const hasta = document.getElementById('copiar-hasta').value;
+  if (diasSemana.length === 0 || !desde || !hasta || !state.fecha) return;
 
   const { data: horas } = await supabaseClient.from('horarios_disponibles').select('hora').eq('fecha', state.fecha);
   if (!horas || horas.length === 0) return;
 
-  const filas = marcados.flatMap((fecha) => horas.map((h) => ({ fecha, hora: h.hora })));
+  const fechas = [];
+  const cursor = new Date(`${desde}T00:00:00`);
+  const fin = new Date(`${hasta}T00:00:00`);
+  while (cursor <= fin) {
+    const fechaStr = toISODate(cursor);
+    if (fechaStr !== state.fecha && diasSemana.includes(cursor.getDay())) {
+      fechas.push(fechaStr);
+    }
+    cursor.setDate(cursor.getDate() + 1);
+  }
+
+  if (fechas.length === 0) return;
+
+  const filas = fechas.flatMap((fecha) => horas.map((h) => ({ fecha, hora: h.hora })));
   await supabaseClient.from('horarios_disponibles').upsert(filas, { onConflict: 'fecha,hora', ignoreDuplicates: true });
 
-  document.querySelectorAll('#horarios-copiar-dias input:checked').forEach((i) => {
+  document.querySelectorAll('.copiar-dias-semana input:checked').forEach((i) => {
     i.checked = false;
   });
 }

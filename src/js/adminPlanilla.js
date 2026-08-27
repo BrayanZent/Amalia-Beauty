@@ -19,9 +19,14 @@ export async function renderPlanilla(container) {
     return items.length ? items.join(', ') : '—';
   };
 
+  const formatearFecha = (fechaISO) => {
+    const [y, m, d] = fechaISO.split('-');
+    return `${d}/${m}/${y}`;
+  };
+
   const filaHtml = (b) => `
     <tr data-id="${b.id}">
-      <td>${escapeHtml(b.fecha)}</td>
+      <td class="planilla-fecha">${escapeHtml(formatearFecha(b.fecha))}</td>
       <td>${escapeHtml(b.hora)}</td>
       <td>${escapeHtml(b.nombre_clienta)}</td>
       <td>${escapeHtml(b.telefono)}</td>
