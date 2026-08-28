@@ -417,25 +417,34 @@ h1, h2, .hero-tagline, .btn-primary {
 }
 
 #imagen-preview-wrap {
-  max-width: 340px;
+  max-width: 360px;
   overflow: hidden;
   border: 1px solid var(--color-bg-alt);
   border-radius: var(--radius);
   margin-bottom: 12px;
 }
 
+/* 360x640 = proporción 9:16 exacta de una historia de Instagram. Alto fijo
+   + overflow hidden: el contenido siempre exporta a este tamaño exacto
+   (html2canvas con scale 3 da 1080x1920, la resolución que recomienda
+   Instagram), en vez de una imagen más angosta que Instagram recorta al
+   centrarla dentro del marco de la historia. */
 #imagen-canvas {
-  width: 340px;
+  width: 360px;
+  height: 640px;
   background: #fff9f7;
   box-sizing: border-box;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .imagen-hero {
   position: relative;
+  flex-shrink: 0;
   background: var(--color-bg-alt);
   text-align: center;
-  padding: 26px 16px 20px;
+  padding: 16px 16px 10px;
   overflow: hidden;
 }
 
@@ -459,11 +468,11 @@ h1, h2, .hero-tagline, .btn-primary {
   letter-spacing: 2.5px;
   text-transform: uppercase;
   color: #7a5f1f;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 .imagen-logo {
-  height: 66px;
+  height: 46px;
   display: block;
   margin: 0 auto;
 }
@@ -474,17 +483,17 @@ h1, h2, .hero-tagline, .btn-primary {
      de Instagram — prioriza legibilidad sobre ornamento. */
   font-family: 'Josefin Sans', Arial, sans-serif;
   font-weight: 600;
-  font-size: 18px;
+  font-size: 17px;
   /* #8f4a52 en vez de --color-primary-dark: mismo rosa de marca pero
      oscurecido lo justo para pasar 4.5:1 sobre el fondo rosa claro del hero
      (medido con la fórmula de contraste WCAG). */
   color: #8f4a52;
-  margin: 10px 0 0;
+  margin: 6px 0 0;
 }
 
 .imagen-swash {
   display: block;
-  margin: 10px auto 0;
+  margin: 6px auto 0;
 }
 
 .imagen-hero-curve {
@@ -497,18 +506,29 @@ h1, h2, .hero-tagline, .btn-primary {
 }
 
 .imagen-body {
-  padding: 8px 16px 22px;
+  /* flex + space-evenly: reparte el alto restante del marco 9:16 entre los
+     7 días, la leyenda y el pie de página, sin importar el alto exacto de
+     cada uno — si un día tiene más horas y ocupa más espacio, el resto se
+     ajusta solo. overflow:hidden es la red de seguridad: si una semana
+     tiene demasiadas horas cargadas, se recorta abajo en vez de romper el
+     tamaño 1080x1920 de la imagen exportada. */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 4px 16px;
+  overflow: hidden;
 }
 
 .imagen-dia {
   border-bottom: 1px solid var(--color-bg-alt);
-  padding: 10px 0;
+  padding: 4px 0;
 }
 
 .imagen-dia strong {
   font-family: 'Josefin Sans', Arial, sans-serif;
   font-weight: 700;
-  font-size: 17px;
+  font-size: 16px;
   color: var(--color-text);
 }
 
@@ -525,16 +545,16 @@ h1, h2, .hero-tagline, .btn-primary {
 .imagen-horas {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
+  gap: 6px;
+  margin-top: 4px;
 }
 
 .imagen-hora {
   font-family: 'Josefin Sans', Arial, sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 12px;
+  padding: 5px 10px;
+  border-radius: 10px;
 }
 
 .imagen-hora-libre {
@@ -554,17 +574,9 @@ h1, h2, .hero-tagline, .btn-primary {
   text-decoration: line-through;
 }
 
-.imagen-leyenda {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 16px;
-}
-
 .imagen-footer {
   text-align: center;
-  margin-top: 18px;
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--color-bg-alt);
   font-family: 'Josefin Sans', Arial, sans-serif;
   font-weight: 600;

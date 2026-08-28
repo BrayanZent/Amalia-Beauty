@@ -125,10 +125,6 @@ async function renderPreview() {
       </div>
       <div class="imagen-body">
         ${dias.map((fecha, i) => bloqueDia(fecha, i)).join('')}
-        <div class="imagen-leyenda">
-          <span class="imagen-hora imagen-hora-libre">Libre</span>
-          <span class="imagen-hora imagen-hora-ocupada">Ocupado</span>
-        </div>
         <p class="imagen-footer">Agenda tu hora en el link de la bio 🌸</p>
       </div>
     </div>
@@ -137,7 +133,10 @@ async function renderPreview() {
 
 async function descargarImagen() {
   const nodo = document.getElementById('imagen-canvas');
-  const canvas = await html2canvas(nodo, { backgroundColor: '#fff9f7', scale: 2 });
+  // scale 3: el canvas mide 360x640 (proporción 9:16), así que el PNG final
+  // sale en 1080x1920 — la resolución exacta que recomienda Instagram para
+  // historias, sin que quede recortada al subirla.
+  const canvas = await html2canvas(nodo, { backgroundColor: '#fff9f7', scale: 3 });
   const link = document.createElement('a');
   link.download = `amalia-beauty-disponibilidad-${state.inicioSemana}.png`;
   link.href = canvas.toDataURL('image/png');
