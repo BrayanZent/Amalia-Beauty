@@ -92,7 +92,10 @@ async function renderTabla() {
     return total;
   };
 
+  const yaPaso = (b) => new Date(`${b.fecha}T${b.hora}:00`).getTime() < Date.now();
+
   const accionesHtml = (b) => {
+    if (yaPaso(b)) return '';
     const botones = [];
     if (b.estado === 'pendiente_abono') {
       botones.push('<button type="button" class="btn-primary confirm-planilla-btn">Confirmar pago</button>');
