@@ -115,6 +115,9 @@ async function renderPreview() {
           <p class="imagen-eyebrow">Disponibilidad</p>
           <img src="assets/logo.png" alt="Amalia Beauty" class="imagen-logo">
           <p class="imagen-semana">${formatearFechaCorta(state.inicioSemana)} al ${formatearFechaCorta(fin)}</p>
+          <svg class="imagen-swash" width="90" height="14" viewBox="0 0 90 14" aria-hidden="true">
+            <path d="M2,7 C25,-2 40,16 65,7 C75,3 82,10 88,7" fill="none" stroke="#b8933f" stroke-width="1.2"/>
+          </svg>
         </div>
         <svg class="imagen-hero-curve" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0,10 C300,70 500,-10 600,15 C700,40 960,-10 1200,15 L1200,40 L0,40 Z" fill="#fff9f7"/>
@@ -126,6 +129,7 @@ async function renderPreview() {
           <span class="imagen-hora imagen-hora-libre">Libre</span>
           <span class="imagen-hora imagen-hora-ocupada">Ocupado</span>
         </div>
+        <p class="imagen-footer">Agenda tu hora en el link de la bio 🌸</p>
       </div>
     </div>
   `;

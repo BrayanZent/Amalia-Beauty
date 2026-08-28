@@ -455,24 +455,32 @@ h1, h2, .hero-tagline, .btn-primary {
 
 .imagen-eyebrow {
   font-family: 'Josefin Sans', Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 12px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
   color: #7a5f1f;
   margin: 0 0 8px;
 }
 
 .imagen-logo {
-  height: 62px;
+  height: 66px;
   display: block;
   margin: 0 auto;
 }
 
 .imagen-semana {
   font-family: 'Italiana', Georgia, serif;
-  font-size: 16px;
-  color: var(--color-primary-dark);
+  font-size: 19px;
+  /* #8f4a52 en vez de --color-primary-dark: mismo rosa de marca pero
+     oscurecido lo justo para pasar 4.5:1 sobre el fondo rosa claro del hero
+     (medido con la fórmula de contraste WCAG). */
+  color: #8f4a52;
   margin: 10px 0 0;
+}
+
+.imagen-swash {
+  display: block;
+  margin: 10px auto 0;
 }
 
 .imagen-hero-curve {
@@ -485,50 +493,57 @@ h1, h2, .hero-tagline, .btn-primary {
 }
 
 .imagen-body {
-  padding: 6px 16px 20px;
+  padding: 8px 16px 22px;
 }
 
 .imagen-dia {
   border-bottom: 1px solid var(--color-bg-alt);
-  padding: 8px 0;
+  padding: 10px 0;
 }
 
 .imagen-dia strong {
   font-family: 'Italiana', Georgia, serif;
   font-weight: 400;
-  font-size: 15px;
+  font-size: 18px;
   color: var(--color-text);
 }
 
 .imagen-dia-cerrado {
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 .imagen-dia-cerrado span {
   margin-left: 6px;
+  font-family: 'Josefin Sans', Arial, sans-serif;
+  font-size: 13px;
 }
 
 .imagen-horas {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
+  gap: 8px;
+  margin-top: 6px;
 }
 
 .imagen-hora {
-  font-size: 12px;
-  padding: 4px 8px;
-  border-radius: 10px;
+  font-family: 'Josefin Sans', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 12px;
 }
 
 .imagen-hora-libre {
   background: var(--color-gold);
-  color: #fff;
+  /* Texto oscuro en vez de blanco: blanco sobre este dorado da 2.9:1
+     (falla WCAG AA); el texto oscuro pasa 4.9:1 y además se lee más
+     "premium" sobre el dorado, coherente con el resto del sitio. */
+  color: var(--color-text);
 }
 
 .imagen-hora-ocupada {
   background: var(--color-bg-alt);
-  color: var(--color-primary-dark);
+  color: #8f4a52;
   text-decoration: line-through;
 }
 
@@ -536,5 +551,15 @@ h1, h2, .hero-tagline, .btn-primary {
   display: flex;
   gap: 10px;
   justify-content: center;
-  margin-top: 12px;
+  margin-top: 16px;
+}
+
+.imagen-footer {
+  text-align: center;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-bg-alt);
+  font-family: 'Italiana', Georgia, serif;
+  font-size: 15px;
+  color: #8f4a52;
 }
