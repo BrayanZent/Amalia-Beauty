@@ -5,12 +5,66 @@ import { ADDONS } from './businessInfo.js';
 
 const PRECIO_ADDON = Object.fromEntries(ADDONS.map((a) => [a.id, a.precio]));
 
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+const state = {
+  viewYear: new Date().getFullYear(),
+  viewMonth: new Date().getMonth(),
+};
+
+function monthRange(year, month) {
+  const first = `${year}-${String(month + 1).padStart(2, '0')}-01`;
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  const last = `${year}-${String(month + 1).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+  return { first, last };
+}
+
 export async function renderPlanilla(container) {
-  container.innerHTML = '<h2>Planilla de reservas</h2><div id="planilla-tabla">Cargando…</div>';
+  container.innerHTML = `
+    <h2>Planilla de reservas</h2>
+    <div class="semana-nav">
+      <button type="button" id="planilla-mes-prev" class="cal-nav-btn" aria-label="Mes anterior">‹</button>
+      <span id="planilla-mes-label" class="cal-month-label"></span>
+      <button type="button" id="planilla-mes-next" class="cal-nav-btn" aria-label="Mes siguiente">›</button>
+    </div>
+    <div id="planilla-tabla">Cargando…</div>
+  `;
+
+  document.getElementById('planilla-mes-prev').addEventListener('click', () => {
+    state.viewMonth -= 1;
+    if (state.viewMonth < 0) {
+      state.viewMonth = 11;
+      state.viewYear -= 1;
+    }
+    renderTabla();
+  });
+
+  document.getElementById('planilla-mes-next').addEventListener('click', () => {
+    state.viewMonth += 1;
+    if (state.viewMonth > 11) {
+      state.viewMonth = 0;
+      state.viewYear += 1;
+    }
+    renderTabla();
+  });
+
+  await renderTabla();
+}
+
+async function renderTabla() {
+  const labelEl = document.getElementById('planilla-mes-label');
+  labelEl.textContent = `${MESES[state.viewMonth]} ${state.viewYear}`;
+
+  const root = document.getElementById('planilla-tabla');
+  root.innerHTML = 'Cargando…';
+
+  const { first, last } = monthRange(state.viewYear, state.viewMonth);
 
   const { data: reservas } = await supabaseClient
     .from('bookings')
     .select('id,nombre_clienta,telefono,fecha,hora,estado,incluye_kapping,incluye_spa,incluye_retiro,services(nombre,precio_desde)')
+    .gte('fecha', first)
+    .lte('fecha', last)
     .order('fecha', { ascending: true })
     .order('hora', { ascending: true });
 
@@ -52,9 +106,8 @@ export async function renderPlanilla(container) {
     </tr>
   `;
 
-  const root = document.getElementById('planilla-tabla');
   root.innerHTML = !reservas || reservas.length === 0
-    ? '<p>Sin reservas todavía.</p>'
+    ? '<p>Sin reservas ese mes.</p>'
     : `
       <table class="planilla">
         <thead>
