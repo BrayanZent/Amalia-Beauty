@@ -7,7 +7,7 @@ const PREGUNTAS = [
   },
   {
     texto: '¿Cuál es el horario?',
-    respuesta: 'Lunes a viernes: 10:00, 15:00 y 18:00 hrs. Sábado: 9:00, 12:00, 15:00 y 18:00 hrs. Domingo cerrado.',
+    respuesta: 'Los horarios disponibles cambian semana a semana. Revisa el calendario en la sección "Reservar" de esta página para ver los cupos abiertos.',
   },
   {
     texto: '¿Dónde están ubicadas?',
