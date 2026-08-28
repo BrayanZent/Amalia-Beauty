@@ -469,8 +469,12 @@ h1, h2, .hero-tagline, .btn-primary {
 }
 
 .imagen-semana {
-  font-family: 'Italiana', Georgia, serif;
-  font-size: 19px;
+  /* Josefin Sans en vez de Italiana: la serif decorativa se lee mal en
+     números a este tamaño, y esta imagen se consume rápido como historia
+     de Instagram — prioriza legibilidad sobre ornamento. */
+  font-family: 'Josefin Sans', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 18px;
   /* #8f4a52 en vez de --color-primary-dark: mismo rosa de marca pero
      oscurecido lo justo para pasar 4.5:1 sobre el fondo rosa claro del hero
      (medido con la fórmula de contraste WCAG). */
@@ -502,9 +506,9 @@ h1, h2, .hero-tagline, .btn-primary {
 }
 
 .imagen-dia strong {
-  font-family: 'Italiana', Georgia, serif;
-  font-weight: 400;
-  font-size: 18px;
+  font-family: 'Josefin Sans', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 17px;
   color: var(--color-text);
 }
 
@@ -534,10 +538,13 @@ h1, h2, .hero-tagline, .btn-primary {
 }
 
 .imagen-hora-libre {
-  background: var(--color-gold);
-  /* Texto oscuro en vez de blanco: blanco sobre este dorado da 2.9:1
-     (falla WCAG AA); el texto oscuro pasa 4.9:1 y además se lee más
-     "premium" sobre el dorado, coherente con el resto del sitio. */
+  /* Dorado más claro y saturado que --color-gold (usado en botones de
+     navegación) — pensado solo para esta píldora, se ve más "dorado" y
+     menos oscuro/parduzco. */
+  background: #d9ac53;
+  /* Texto oscuro en vez de blanco: blanco sobre un dorado da muy poco
+     contraste (falla WCAG AA); el texto oscuro pasa cómodo y además se lee
+     más "premium" sobre el dorado, coherente con el resto del sitio. */
   color: var(--color-text);
 }
 
@@ -559,7 +566,9 @@ h1, h2, .hero-tagline, .btn-primary {
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px solid var(--color-bg-alt);
-  font-family: 'Italiana', Georgia, serif;
-  font-size: 15px;
+  font-family: 'Josefin Sans', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.3px;
   color: #8f4a52;
 }
