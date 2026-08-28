@@ -99,3 +99,7 @@ async function renderAdminMonth() {
 export async function confirmarPago(id) {
   await supabaseClient.from('bookings').update({ estado: 'confirmada' }).eq('id', id);
 }
+
+export async function cancelarReserva(id) {
+  await supabaseClient.from('bookings').update({ estado: 'cancelada' }).eq('id', id);
+}

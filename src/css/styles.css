@@ -303,6 +303,18 @@ h1, h2, .hero-tagline, .btn-primary {
   margin-top: 8px;
 }
 
+.btn-cancelar {
+  display: inline-block;
+  background: #b00020;
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .copiar-dias-semana {
   display: flex;
   gap: 6px;
@@ -369,6 +381,18 @@ h1, h2, .hero-tagline, .btn-primary {
 .planilla .estado-pendiente_abono { color: #a67c00; font-weight: 600; }
 .planilla .estado-confirmada { color: #1a7d3a; font-weight: 600; }
 .planilla .estado-cancelada, .planilla .estado-expirada { color: #999; }
+
+.planilla .confirm-planilla-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.planilla td:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 
 /* Imagen para redes */
 .semana-nav {

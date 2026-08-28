@@ -1,6 +1,6 @@
 import { supabaseClient } from './supabaseClient.js';
 import { escapeHtml } from './domUtils.js';
-import { confirmarPago } from './adminCalendar.js';
+import { confirmarPago, cancelarReserva } from './adminCalendar.js';
 import { ADDONS } from './businessInfo.js';
 
 const PRECIO_ADDON = Object.fromEntries(ADDONS.map((a) => [a.id, a.precio]));
@@ -92,8 +92,19 @@ async function renderTabla() {
     return total;
   };
 
+  const accionesHtml = (b) => {
+    const botones = [];
+    if (b.estado === 'pendiente_abono') {
+      botones.push('<button type="button" class="btn-primary confirm-planilla-btn">Confirmar pago</button>');
+    }
+    if (b.estado === 'pendiente_abono' || b.estado === 'confirmada') {
+      botones.push('<button type="button" class="btn-cancelar cancelar-planilla-btn">Cancelar</button>');
+    }
+    return botones.join(' ');
+  };
+
   const filaHtml = (b) => `
-    <tr data-id="${b.id}">
+    <tr data-id="${b.id}" data-clienta="${escapeHtml(b.nombre_clienta)}">
       <td class="planilla-fecha">${escapeHtml(formatearFecha(b.fecha))}</td>
       <td>${escapeHtml(b.hora)}</td>
       <td>${escapeHtml(b.nombre_clienta)}</td>
@@ -102,7 +113,7 @@ async function renderTabla() {
       <td>${escapeHtml(adicionalesTexto(b))}</td>
       <td class="planilla-valor">${escapeHtml(formatearValor(valorFinal(b)))}</td>
       <td class="estado-${b.estado}">${escapeHtml(b.estado)}</td>
-      <td>${b.estado === 'pendiente_abono' ? '<button type="button" class="btn-primary confirm-planilla-btn">Confirmar pago</button>' : ''}</td>
+      <td>${accionesHtml(b)}</td>
     </tr>
   `;
 
@@ -125,6 +136,18 @@ async function renderTabla() {
       celdaEstado.textContent = 'confirmada';
       celdaEstado.className = 'estado-confirmada';
       btn.remove();
+    });
+  });
+
+  root.querySelectorAll('.cancelar-planilla-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const fila = btn.closest('tr');
+      if (!confirm(`¿Cancelar la reserva de ${fila.dataset.clienta}?`)) return;
+      await cancelarReserva(fila.dataset.id);
+      const celdaEstado = fila.querySelector('[class^="estado-"]');
+      celdaEstado.textContent = 'cancelada';
+      celdaEstado.className = 'estado-cancelada';
+      fila.querySelector('td:last-child').innerHTML = '';
     });
   });
 }
