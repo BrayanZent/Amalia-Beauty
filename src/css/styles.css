@@ -333,8 +333,8 @@ h1, h2, .hero-tagline, .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--color-primary);
   border-radius: 50%;
   font-size: 13px;
@@ -345,8 +345,8 @@ h1, h2, .hero-tagline, .btn-primary {
 .dia-semana-chip input {
   position: absolute;
   opacity: 0;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   cursor: pointer;
 }
 
@@ -369,8 +369,14 @@ h1, h2, .hero-tagline, .btn-primary {
 }
 
 /* Planilla de reservas */
+#planilla-tabla {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .planilla {
   width: 100%;
+  min-width: 720px;
   border-collapse: collapse;
   font-size: 13px;
   margin-top: 12px;
@@ -496,6 +502,10 @@ h1, h2, .hero-tagline, .btn-primary {
 
 .imagen-dia-cerrado {
   opacity: 0.5;
+}
+
+.imagen-dia-cerrado span {
+  margin-left: 6px;
 }
 
 .imagen-horas {
