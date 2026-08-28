@@ -13,6 +13,6 @@ export function isExpired(booking, nowMs = Date.now()) {
   return new Date(booking.expira_en).getTime() < nowMs;
 }
 
-export function computeExpiryTimestamp(fromDate = new Date(), minutesFromNow = 30) {
+export function computeExpiryTimestamp(fromDate = new Date(), minutesFromNow = 60) {
   return new Date(fromDate.getTime() + minutesFromNow * 60000).toISOString();
 }

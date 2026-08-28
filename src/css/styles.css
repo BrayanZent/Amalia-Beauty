@@ -12,6 +12,14 @@
 
 * { box-sizing: border-box; }
 
+/* Foco de teclado visible en toda la app (0 especificidad: no compite con
+   los outlines más específicos de theme.css en el sitio público, y cubre
+   admin.html, que no carga theme.css). */
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
 html {
   background: var(--color-bg);
 }

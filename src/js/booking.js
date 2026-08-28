@@ -332,7 +332,7 @@ document.addEventListener('booking-created', (e) => {
   container.innerHTML = `
     <div class="service-card">
       <h3>¡Ya casi! Reserva tu cupo con un abono de $${abonoMonto.toLocaleString('es-CL')}</h3>
-      <p>Tienes 30 minutos para transferir y enviar el comprobante, o el cupo se libera.</p>
+      <p>Tienes 1 hora para transferir y enviar el comprobante, o el cupo se libera.</p>
       <p>
         <strong>${datosTransferencia.titular}</strong><br>
         RUT: ${datosTransferencia.rut}<br>

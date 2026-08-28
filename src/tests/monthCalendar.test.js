@@ -27,26 +27,20 @@ describe('getCalendarGrid', () => {
 });
 
 describe('computeDaySlots', () => {
-  it('separa horas libres y tomadas de un martes (10:00/15:00/18:00)', () => {
+  it('separa horas libres y tomadas de un día con horas cargadas por el admin', () => {
+    const allSlotsPorFecha = { '2026-08-11': ['10:00', '15:00', '18:00'] };
     const bookings = [{ fecha: '2026-08-11', hora: '15:00', estado: 'confirmada' }];
-    const result = computeDaySlots('2026-08-11', bookings, []);
+    const result = computeDaySlots('2026-08-11', allSlotsPorFecha, bookings);
     expect(result.allSlots).toEqual(['10:00', '15:00', '18:00']);
     expect(result.freeSlots).toEqual(['10:00', '18:00']);
     expect(result.takenSlots).toEqual(['15:00']);
   });
 
-  it('domingo no tiene horas', () => {
-    const result = computeDaySlots('2026-08-16', [], []);
+  it('un día sin horas cargadas por el admin no tiene cupos', () => {
+    const result = computeDaySlots('2026-08-16', {}, []);
     expect(result.allSlots).toEqual([]);
     expect(result.freeSlots).toEqual([]);
     expect(result.takenSlots).toEqual([]);
-  });
-
-  it('un bloqueo de todo el día deja takenSlots igual a allSlots', () => {
-    const blocks = [{ fecha: '2026-08-11', hora: null }];
-    const result = computeDaySlots('2026-08-11', [], blocks);
-    expect(result.freeSlots).toEqual([]);
-    expect(result.takenSlots).toEqual(['10:00', '15:00', '18:00']);
   });
 });
 

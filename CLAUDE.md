@@ -23,7 +23,7 @@
 | Retiro de trabajo | $4.000 | 30-40 min |
 
 ### Abono para reservar
-$3.000 por transferencia, cupo se libera si no llega comprobante en 30 min.
+$3.000 por transferencia, cupo se libera si no llega comprobante en 1 hora.
 Datos: Daniela Álvarez Mardones — RUT 21.340.588-8 — Cuenta RUT — BancoEstado — Damii.alvarez11@gmail.com.
 
 ## Convenciones de este proyecto
