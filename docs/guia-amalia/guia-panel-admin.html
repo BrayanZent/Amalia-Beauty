@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<title>Guía del panel — Amalia Beauty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+
+  :root {
+    --rosa: #c98a90;
+    --rosa-oscuro: #8f4a52;
+    --dorado: #b8933f;
+    --dorado-claro: #d9ac53;
+    --dorado-texto: #7a5f1f;
+    --fondo: #fff9f7;
+    --fondo-alt: #f5e9e6;
+    --texto: #2b2b2b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Josefin Sans', Arial, sans-serif;
+    color: var(--texto);
+    background: var(--fondo);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .portada {
+    text-align: center;
+    padding: 60px 20px 40px;
+    page-break-after: always;
+  }
+
+  .portada img { height: 110px; margin-bottom: 10px; }
+
+  .portada .marca {
+    font-family: 'Italiana', Georgia, serif;
+    font-size: 30px;
+    color: var(--rosa-oscuro);
+    margin: 6px 0 30px;
+  }
+
+  .portada h1 {
+    font-family: 'Italiana', Georgia, serif;
+    font-weight: 400;
+    font-size: 34px;
+    color: var(--texto);
+    margin: 0 0 14px;
+  }
+
+  .portada p {
+    font-size: 15px;
+    color: #6b5652;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .portada .fecha {
+    margin-top: 60px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--dorado-texto);
+  }
+
+  .indice {
+    page-break-after: always;
+    padding-top: 10px;
+  }
+
+  .indice h2 {
+    font-family: 'Italiana', Georgia, serif;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--rosa-oscuro);
+    margin: 0 0 18px;
+  }
+
+  .indice ol { padding-left: 20px; }
+  .indice li { margin-bottom: 10px; font-size: 14px; }
+
+  section.paso {
+    page-break-inside: avoid;
+    margin-bottom: 30px;
+  }
+
+  .paso-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--dorado-claro);
+    padding-bottom: 8px;
+  }
+
+  .paso-numero {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--rosa);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Italiana', Georgia, serif;
+    font-size: 17px;
+  }
+
+  .paso-header h2 {
+    font-family: 'Italiana', Georgia, serif;
+    font-weight: 400;
+    font-size: 19px;
+    color: var(--texto);
+    margin: 0;
+  }
+
+  .paso-icono { margin-left: auto; }
+
+  .destacado {
+    background: var(--fondo-alt);
+    border-left: 4px solid var(--dorado);
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-weight: 600;
+    color: var(--rosa-oscuro);
+    border-radius: 0 8px 8px 0;
+  }
+
+  ol.substeps, ul.substeps {
+    margin: 8px 0 8px 0;
+    padding-left: 22px;
+  }
+
+  ol.substeps li, ul.substeps li {
+    margin-bottom: 6px;
+  }
+
+  .nota {
+    font-size: 12px;
+    color: #7a6a67;
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  .pastilla {
+    display: inline-block;
+    background: var(--dorado-claro);
+    color: var(--texto);
+    font-weight: 600;
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 9px;
+  }
+
+  .pastilla-roja {
+    background: #f3d9dc;
+    color: #8f4a52;
+  }
+
+  .seccion-faq {
+    page-break-before: always;
+  }
+
+  .seccion-faq h2 {
+    font-family: 'Italiana', Georgia, serif;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--rosa-oscuro);
+    margin: 0 0 16px;
+  }
+
+  .pregunta {
+    margin-bottom: 16px;
+  }
+
+  .pregunta p.q {
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  .pregunta p.a {
+    margin: 0;
+    color: #4a4442;
+  }
+
+  .contacto {
+    margin-top: 30px;
+    background: var(--fondo-alt);
+    border-radius: 12px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+
+  .contacto p {
+    margin: 4px 0;
+  }
+
+  .contacto .titulo {
+    font-family: 'Italiana', Georgia, serif;
+    font-size: 16px;
+    color: var(--rosa-oscuro);
+  }
+
+  svg.icono { display: block; }
+</style>
+</head>
+<body>
+
+  <!-- PORTADA -->
+  <div class="portada">
+    <img src="file:///C:/Users/BryanZent/Desktop/AGENCIA-SATURNO/proyectos/Amalia%20Beauty/src/assets/logo.png" alt="Amalia Beauty">
+    <p class="marca">Amalia Beauty</p>
+    <h1>Guía rápida del<br>panel de administración</h1>
+    <p>Todo lo que necesitas saber para manejar tus horarios, reservas y la imagen de disponibilidad para Instagram, paso a paso.</p>
+    <p class="fecha">Agosto 2026</p>
+  </div>
+
+  <!-- ÍNDICE -->
+  <div class="indice">
+    <h2>Contenido de esta guía</h2>
+    <ol>
+      <li>Cómo entrar al panel</li>
+      <li>Cargar tus horarios disponibles (lo más importante)</li>
+      <li>Copiar horas a otros días (atajo)</li>
+      <li>Confirmar el pago de una reserva</li>
+      <li>Cancelar una reserva</li>
+      <li>Generar la imagen para Instagram</li>
+      <li>Preguntas frecuentes</li>
+    </ol>
+  </div>
+
+  <!-- PASO 1 -->
+  <section class="paso">
+    <div class="paso-header">
+      <div class="paso-numero">1</div>
+      <h2>Cómo entrar al panel</h2>
+      <span class="paso-icono">
+        <svg class="icono" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b8933f" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+    </div>
+    <p>El panel es una página aparte del sitio donde las clientas reservan. Es privada: solo tú puedes entrar con tu correo y contraseña.</p>
+    <ol class="substeps">
+      <li>Abre en tu celular o computador: <strong>amalia-beauty.vercel.app/admin.html</strong></li>
+      <li>Escribe tu correo y contraseña.</li>
+      <li>Toca "Ingresar".</li>
+    </ol>
+    <p class="nota">¿Olvidaste tu contraseña? Escríbele a Brayan por WhatsApp para recuperarla — por seguridad, nadie más puede verla ni recuperarla desde el panel.</p>
+  </section>
+
+  <!-- PASO 2 -->
+  <section class="paso">
+    <div class="paso-header">
+      <div class="paso-numero">2</div>
+      <h2>Cargar tus horarios disponibles</h2>
+      <span class="paso-icono">
+        <svg class="icono" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b8933f" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      </span>
+    </div>
+    <div class="destacado">Este es el paso más importante. Si no cargas horas, tu página se ve "sin cupos" y nadie puede reservar.</div>
+    <p>Tus horarios ya no son siempre los mismos cada semana — tú decides qué días y horas atiendes, semana a semana.</p>
+    <ol class="substeps">
+      <li>En el panel, toca el día que quieres abrir en el calendario ("Agenda").</li>
+      <li>Baja hasta "Horarios del día". Ahí escribes una hora (por ejemplo 16:00) en "Agregar hora" y tocas el botón.</li>
+      <li>Repite para cada hora que quieras ofrecer ese día — puedes agregar tantas como quieras, incluso con minutos (16:00, 16:30, etc.).</li>
+      <li>Las horas que agregaste aparecen como <span class="pastilla">pastillas doradas</span> — esas son las que las clientas verán disponibles.</li>
+    </ol>
+    <p><strong>¿Te equivocaste o quieres borrar todo un día?</strong> Toca "Vaciar día" y se eliminan todas las horas de esa fecha de una vez.</p>
+  </section>
+
+  <!-- PASO 3 -->
+  <section class="paso">
+    <div class="paso-header">
+      <div class="paso-numero">3</div>
+      <h2>Copiar horas a otros días</h2>
+      <span class="paso-icono">
+        <svg class="icono" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b8933f" stroke-width="1.6"><rect x="4" y="4" width="9" height="9" rx="1.5"/><rect x="11" y="11" width="9" height="9" rx="1.5"/></svg>
+      </span>
+    </div>
+    <p>Si varios días atiendes a las mismas horas (por ejemplo, todos los lunes a las 16:00 y 18:00), no hace falta cargarlas una por una. Puedes copiarlas.</p>
+    <ol class="substeps">
+      <li>Después de cargar las horas de un día, baja a "Copiar estas horas a otros días".</li>
+      <li>Marca los círculos de los días de la semana que quieras (L, M, M, J, V, S, D).</li>
+      <li>Elige el rango de fechas ("Desde" / "Hasta") — por ejemplo, todo el mes.</li>
+      <li>Toca "Copiar horas a los días marcados".</li>
+    </ol>
+    <p class="nota">Si un día ya tiene alguna de esas horas cargadas, no se duplica.</p>
+  </section>
+
+  <!-- PASO 4 -->
+  <section class="paso">
+    <div class="paso-header">
+      <div class="paso-numero">4</div>
+      <h2>Confirmar el pago de una reserva</h2>
+      <span class="paso-icono">
+        <svg class="icono" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b8933f" stroke-width="1.6"><path d="M4 12l5 5L20 6"/></svg>
+      </span>
+    </div>
+    <p>Cuando una clienta reserva, la hora queda apartada por 1 hora mientras espera que transfiera el abono de $3.000. Tú revisas tu cuenta y confirmas manualmente — el sistema no revisa transferencias solo.</p>
+    <ol class="substeps">
+      <li>Ve a "Planilla de reservas" — ahí aparecen todas las reservas del mes, ordenadas por fecha.</li>
+      <li>Busca a la clienta por nombre o fecha. Su estado dice <span class="pastilla-roja">pendiente_abono</span>.</li>
+      <li>Cuando confirmes que llegó la transferencia, toca "Confirmar pago".</li>
+      <li>El estado cambia a "confirmada" — el cupo queda asegurado para esa clienta.</li>
+    </ol>
+    <p class="nota">Si no confirmas dentro de 1 hora y la clienta no manda comprobante, el cupo se libera solo y otra persona puede tomarlo.</p>
+  </section>
+
+  <!-- PASO 5 -->
+  <section class="paso">
+    <div class="paso-header">
+      <div class="paso-numero">5</div>
+      <h2>Cancelar una reserva</h2>
+      <span class="paso-icono">
+        <svg class="icono" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b8933f" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+      </span>
+    </div>
+    <p>Si una clienta avisa que no puede ir, o necesitas anular una reserva por cualquier motivo:</p>
+    <ol class="substeps">
+      <li>En la Planilla de reservas, busca la reserva.</li>
+      <li>Toca "Cancelar" y confirma.</li>
+    </ol>
+    <p class="nota">La reserva no desaparece de la Planilla — queda registrada con el estado "cancelada", para que siempre tengas el historial completo.</p>
+  </section>
+
+  <!-- PASO 6 -->
+  <section class="paso">
+    <div class="paso-header">
+      <div class="paso-numero">6</div>
+      <h2>Generar la imagen para Instagram</h2>
+      <span class="paso-icono">
+        <svg class="icono" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b8933f" stroke-width="1.6"><path d="M12 4v12M12 16l-4-4M12 16l4-4"/><path d="M5 19h14"/></svg>
+      </span>
+    </div>
+    <p>El panel arma automáticamente una imagen con la disponibilidad de la semana, lista para subir como historia de Instagram — ya viene con el formato correcto (vertical, 9:16), tus colores y tu logo.</p>
+    <ol class="substeps">
+      <li>Ve a "Imagen para redes".</li>
+      <li>Usa las flechas ‹ › para elegir la semana que quieres mostrar.</li>
+      <li>Toca "Descargar imagen" — se guarda como una foto en tu celular o computador.</li>
+      <li>Sube esa foto como historia en Instagram, como cualquier otra foto.</li>
+    </ol>
+    <p class="nota">Esta imagen no se publica sola: tú la descargas y la subes tú misma cuando quieras.</p>
+  </section>
+
+  <!-- FAQ -->
+  <div class="seccion-faq">
+    <h2>Preguntas frecuentes</h2>
+
+    <div class="pregunta">
+      <p class="q">No cargué horas y mi página se ve "sin cupos" todos los días — ¿está roto?</p>
+      <p class="a">No, es lo esperado. Desde que el sistema pasó a horarios flexibles, ningún día tiene horas por defecto — tú decides cuáles abrir. Repite el Paso 2.</p>
+    </div>
+
+    <div class="pregunta">
+      <p class="q">Una clienta dice que la hora "desapareció" antes de pagar.</p>
+      <p class="a">Probablemente pasó la 1 hora de plazo sin que llegara el comprobante, así que el cupo se liberó automáticamente para otra clienta. Es el funcionamiento normal — no hay que hacer nada.</p>
+    </div>
+
+    <div class="pregunta">
+      <p class="q">¿Puedo cambiar una hora ya cargada?</p>
+      <p class="a">No se "edita" una hora — la borras (tocando la × en la pastilla) y agregas la nueva.</p>
+    </div>
+
+    <div class="pregunta">
+      <p class="q">El panel se ve raro o no carga nada.</p>
+      <p class="a">Revisa tu conexión a internet y recarga la página. Si sigue sin funcionar, avísale a Brayan por WhatsApp con una foto de lo que ves en pantalla.</p>
+    </div>
+
+    <div class="contacto">
+      <p class="titulo">¿Dudas o algo no funciona?</p>
+      <p>Escríbele a Brayan por WhatsApp — cualquier ajuste al panel se hace desde ahí, no necesitas tocar nada técnico tú misma.</p>
+    </div>
+  </div>
+
+</body>
+</html>
