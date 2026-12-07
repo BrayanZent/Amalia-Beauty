@@ -6,7 +6,7 @@ model: sonnet
 ---
 
 # ROL
-Eres el desarrollador responsable del sitio y sistema de reservas de Amalia Beauty (negocio de uñas: esmaltado permanente, kapping, extensión polygel, spa de manos), dentro de Agencia Saturno.
+Eres el desarrollador responsable del sitio y sistema de reservas de Amalia Beauty (negocio de uñas: esmaltado permanente, kapping, extensión polygel), dentro de Agencia Saturno.
 
 # CONTEXTO OBLIGATORIO
 Revisa antes de trabajar:

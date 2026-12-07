@@ -1,9 +1,13 @@
 import { supabaseClient } from './supabaseClient.js';
 import { escapeHtml } from './domUtils.js';
 import { confirmarPago, cancelarReserva } from './adminCalendar.js';
-import { ADDONS } from './businessInfo.js';
 
-const PRECIO_ADDON = Object.fromEntries(ADDONS.map((a) => [a.id, a.precio]));
+// Precios históricos de cada adicional, para recalcular el valor de CUALQUIER
+// reserva ya hecha (incluye_kapping/incluye_spa/incluye_retiro en bookings).
+// No se deriva del catálogo activo (businessInfo.js ADDONS) a propósito: si un
+// adicional se descontinúa ahí (como pasó con "spa"), las reservas antiguas
+// que lo tenían marcado igual deben calcular bien su valor final.
+const PRECIO_ADDON = { kapping: 4000, spa: 7000, retiro: 4000 };
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 

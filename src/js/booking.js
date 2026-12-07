@@ -9,7 +9,7 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 const state = {
   services: [],
   service: null,
-  addons: { kapping: false, spa: false, retiro: false },
+  addons: { kapping: false, retiro: false },
   fecha: null,
   hora: null,
   viewYear: new Date().getFullYear(),
@@ -50,7 +50,7 @@ async function fetchMonthData(year, month) {
 }
 
 async function fetchServices() {
-  const { data, error } = await supabaseClient.from('services').select('*').order('precio_desde');
+  const { data, error } = await supabaseClient.from('services').select('*').eq('activo', true).order('precio_desde');
   if (error) return [];
   return data || [];
 }
@@ -225,7 +225,7 @@ async function renderBookingForm() {
   root.querySelectorAll('input[name="service"]').forEach((radio) => {
     radio.addEventListener('change', () => {
       state.service = state.services.find((s) => s.id === radio.value) || null;
-      state.addons = { kapping: false, spa: false, retiro: false };
+      state.addons = { kapping: false, retiro: false };
       renderAddonOptions();
       updateTotalPrice();
       document.getElementById('submit-btn').disabled = !state.service;
@@ -300,7 +300,6 @@ async function handleSubmit(e) {
     estado: 'pendiente_abono',
     expira_en: computeExpiryTimestamp(),
     incluye_kapping: state.addons.kapping,
-    incluye_spa: state.addons.spa,
     incluye_retiro: state.addons.retiro,
   };
 

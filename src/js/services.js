@@ -6,6 +6,7 @@ async function renderServices() {
   const { data, error } = await supabaseClient
     .from('services')
     .select('*')
+    .eq('activo', true)
     .order('precio_desde', { ascending: true });
 
   if (error) {

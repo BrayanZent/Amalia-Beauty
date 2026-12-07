@@ -3,7 +3,7 @@ import { BUSINESS } from './businessInfo.js';
 const PREGUNTAS = [
   {
     texto: '¿Cuáles son los precios?',
-    respuesta: 'Esmaltado permanente desde $11.000, Kapping +$4.000, Extensión Polygel desde $18.000, Spa de manos + servicio $7.000, Solo spa y arreglo de uñas $10.000, Retiro de trabajo $4.000.',
+    respuesta: 'Esmaltado permanente desde $11.000, Kapping +$4.000, Extensión Polygel desde $18.000, Retiro de trabajo $4.000.',
   },
   {
     texto: '¿Cuál es el horario?',
