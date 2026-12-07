@@ -5,9 +5,27 @@
   --color-bg: #fff9f7;
   --color-bg-alt: #f5e9e6;
   --color-text: #2b2b2b;
+  /* Usadas por la imagen para redes (admin.html no carga theme.css, así que
+     esos acentos no pueden depender de --color-rose-texto/--color-boton). */
+  --color-accent-texto: #8f4a52;
+  --color-accent-pildora: #d9ac53;
   --radius: 14px;
   --max-width: 480px;
   color-scheme: light;
+}
+
+/* Tema navideño: se activa solo (ver <script> en index.html/admin.html) durante
+   diciembre, agregando la clase "navidad" al body — no toca los valores de
+   arriba, así que en enero el sitio vuelve exactamente a los colores de
+   siempre sin tener que revertir nada a mano. */
+body.navidad {
+  --color-primary: #8c2f3f;
+  --color-primary-dark: #6b2430;
+  --color-bg: #fdf6ee;
+  --color-bg-alt: #f3e2e0;
+  --color-accent-texto: #6b2430;
+  --color-rose-texto: #6b2430;
+  --color-boton: #7a2635;
 }
 
 * { box-sizing: border-box; }
@@ -484,10 +502,10 @@ h1, h2, .hero-tagline, .btn-primary {
   font-family: 'Josefin Sans', Arial, sans-serif;
   font-weight: 600;
   font-size: 17px;
-  /* #8f4a52 en vez de --color-primary-dark: mismo rosa de marca pero
-     oscurecido lo justo para pasar 4.5:1 sobre el fondo rosa claro del hero
-     (medido con la fórmula de contraste WCAG). */
-  color: #8f4a52;
+  /* var(--color-accent-texto) en vez de --color-primary-dark: mismo rosa de
+     marca pero oscurecido lo justo para pasar 4.5:1 sobre el fondo rosa claro
+     del hero (medido con la fórmula de contraste WCAG). */
+  color: var(--color-accent-texto);
   margin: 6px 0 0;
 }
 
@@ -561,7 +579,7 @@ h1, h2, .hero-tagline, .btn-primary {
   /* Dorado más claro y saturado que --color-gold (usado en botones de
      navegación) — pensado solo para esta píldora, se ve más "dorado" y
      menos oscuro/parduzco. */
-  background: #d9ac53;
+  background: var(--color-accent-pildora);
   /* Texto oscuro en vez de blanco: blanco sobre un dorado da muy poco
      contraste (falla WCAG AA); el texto oscuro pasa cómodo y además se lee
      más "premium" sobre el dorado, coherente con el resto del sitio. */
@@ -570,7 +588,7 @@ h1, h2, .hero-tagline, .btn-primary {
 
 .imagen-hora-ocupada {
   background: var(--color-bg-alt);
-  color: #8f4a52;
+  color: var(--color-accent-texto);
   text-decoration: line-through;
 }
 
@@ -582,5 +600,5 @@ h1, h2, .hero-tagline, .btn-primary {
   font-weight: 600;
   font-size: 14px;
   letter-spacing: 0.3px;
-  color: #8f4a52;
+  color: var(--color-accent-texto);
 }
